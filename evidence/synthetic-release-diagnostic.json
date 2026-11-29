@@ -1,0 +1,225 @@
+{
+  "scope": "constructed synthetic binary predictions, no fitted model or observed failure prevalence",
+  "slice_regression": {
+    "schema": 1,
+    "decision": "fail",
+    "checks": [
+      {
+        "slice": "all",
+        "units": 200,
+        "baseline": {
+          "units": 200,
+          "coverage": 1.0,
+          "accuracy_all": 0.2,
+          "selective_accuracy": 0.2,
+          "confusion": {
+            "00": 20,
+            "01": 80,
+            "10": 80,
+            "11": 20
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 200,
+          "coverage": 1.0,
+          "accuracy_all": 0.8,
+          "selective_accuracy": 0.8,
+          "confusion": {
+            "00": 80,
+            "01": 20,
+            "10": 20,
+            "11": 80
+          },
+          "abstentions": 0
+        },
+        "accuracy_delta": 0.6,
+        "interval": [
+          0.47,
+          0.72
+        ],
+        "required_delta": 0,
+        "decision": "pass",
+        "reasons": []
+      },
+      {
+        "slice": "critical",
+        "units": 40,
+        "baseline": {
+          "units": 40,
+          "coverage": 1.0,
+          "accuracy_all": 1.0,
+          "selective_accuracy": 1.0,
+          "confusion": {
+            "00": 20,
+            "01": 0,
+            "10": 0,
+            "11": 20
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 40,
+          "coverage": 1.0,
+          "accuracy_all": 0.0,
+          "selective_accuracy": 0.0,
+          "confusion": {
+            "00": 0,
+            "01": 20,
+            "10": 20,
+            "11": 0
+          },
+          "abstentions": 0
+        },
+        "accuracy_delta": -1.0,
+        "interval": [
+          -1.0,
+          -1.0
+        ],
+        "required_delta": -0.02,
+        "decision": "fail",
+        "reasons": [
+          "upper_bound_below_required_delta"
+        ]
+      }
+    ],
+    "policy": {
+      "min_units": 20,
+      "min_coverage": 0.9,
+      "max_regression": 0.02,
+      "min_global_gain": 0,
+      "alpha": 0.05,
+      "bootstrap_samples": 2000,
+      "seed": 42,
+      "slices": [
+        "critical"
+      ]
+    },
+    "interval_method": "paired percentile bootstrap; Bonferroni-adjusted nominal alpha per predeclared check, approximate not a coverage guarantee",
+    "provenance": {
+      "labels_sha256": "f119d659c0b4e93b387766e117828aad94af36d86656bae870c2b70b32eb33a3",
+      "baseline_sha256": "8ef15cefcd23283b400fa7f02f8e6328e25a908285c015e99020deae6cc08af9",
+      "candidate_sha256": "0bcbcc1f1fd8776654c8ed6495c8c1640e280afc0000bf49e403a3764f0690c3",
+      "splits_sha256": "be3c4bfc526790d27117a330b4cc3629b652f40615c7cd5e01329b6186d05398",
+      "policy_sha256": "ec8386d157854102cc55d600f49bd1794d01cef9302752eb34fb47e0d93fa351"
+    },
+    "limits": [
+      "caller-supplied labels/group lineage may be wrong",
+      "bootstrap independence assumed, not established",
+      "no model deployment or authority to promote"
+    ]
+  },
+  "abstention_trap": {
+    "schema": 1,
+    "decision": "fail",
+    "checks": [
+      {
+        "slice": "all",
+        "units": 200,
+        "baseline": {
+          "units": 200,
+          "coverage": 1.0,
+          "accuracy_all": 0.2,
+          "selective_accuracy": 0.2,
+          "confusion": {
+            "00": 20,
+            "01": 80,
+            "10": 80,
+            "11": 20
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 200,
+          "coverage": 0.025,
+          "accuracy_all": 0.025,
+          "selective_accuracy": 1.0,
+          "confusion": {
+            "00": 3,
+            "01": 0,
+            "10": 0,
+            "11": 2
+          },
+          "abstentions": 195
+        },
+        "accuracy_delta": -0.175,
+        "interval": [
+          -0.235,
+          -0.12
+        ],
+        "required_delta": 0,
+        "decision": "fail",
+        "reasons": [
+          "coverage_below_floor",
+          "upper_bound_below_required_delta"
+        ]
+      },
+      {
+        "slice": "critical",
+        "units": 40,
+        "baseline": {
+          "units": 40,
+          "coverage": 1.0,
+          "accuracy_all": 1.0,
+          "selective_accuracy": 1.0,
+          "confusion": {
+            "00": 20,
+            "01": 0,
+            "10": 0,
+            "11": 20
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 40,
+          "coverage": 0.125,
+          "accuracy_all": 0.125,
+          "selective_accuracy": 1.0,
+          "confusion": {
+            "00": 3,
+            "01": 0,
+            "10": 0,
+            "11": 2
+          },
+          "abstentions": 35
+        },
+        "accuracy_delta": -0.875,
+        "interval": [
+          -0.975,
+          -0.75
+        ],
+        "required_delta": -0.02,
+        "decision": "fail",
+        "reasons": [
+          "coverage_below_floor",
+          "upper_bound_below_required_delta"
+        ]
+      }
+    ],
+    "policy": {
+      "min_units": 20,
+      "min_coverage": 0.9,
+      "max_regression": 0.02,
+      "min_global_gain": 0,
+      "alpha": 0.05,
+      "bootstrap_samples": 2000,
+      "seed": 42,
+      "slices": [
+        "critical"
+      ]
+    },
+    "interval_method": "paired percentile bootstrap; Bonferroni-adjusted nominal alpha per predeclared check, approximate not a coverage guarantee",
+    "provenance": {
+      "labels_sha256": "f119d659c0b4e93b387766e117828aad94af36d86656bae870c2b70b32eb33a3",
+      "baseline_sha256": "8ef15cefcd23283b400fa7f02f8e6328e25a908285c015e99020deae6cc08af9",
+      "candidate_sha256": "4efc1f06ede823d3a93b59c7529125dc88c2c18a6242d264cabd6d6c66b5e02e",
+      "splits_sha256": "be3c4bfc526790d27117a330b4cc3629b652f40615c7cd5e01329b6186d05398",
+      "policy_sha256": "ec8386d157854102cc55d600f49bd1794d01cef9302752eb34fb47e0d93fa351"
+    },
+    "limits": [
+      "caller-supplied labels/group lineage may be wrong",
+      "bootstrap independence assumed, not established",
+      "no model deployment or authority to promote"
+    ]
+  }
+}
