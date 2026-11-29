@@ -2,7 +2,7 @@
 
 A small **paired binary-model release diagnostic** that refuses misaligned examples, split-group overlap, hidden abstention losses and undeclared slices. It reports paired-bootstrap uncertainty and a policy outcome of `pass`, `fail` or `inconclusive`. It does not train or deploy a model, approve production use, or prove fairness/safety.
 
-Python 3.10+ standard library at runtime. Synthetic examples only. Distinct from a model registry or a feature store: this project asks whether aligned baseline/candidate outcomes meet an explicit offline policy, and records the evidence behind that answer.
+Python 3.10+ standard library at runtime. Synthetic failure examples plus an opt-in, license-stated real heldout model experiment. Distinct from a model registry or a feature store: this project asks whether aligned baseline/candidate outcomes meet an explicit offline policy, and records the evidence behind that answer.
 
 ## Pipeline
 
@@ -132,3 +132,10 @@ Python's standard-library documentation includes resampling/bootstrap examples a
 https://docs.python.org/3/library/random.html
 
 The release policy and implementation here are original educational code, not a validated statistical package or an endorsed methodology.
+
+
+## Real experiment and probability/lineage audit
+
+The optional [UCI Banknote study](docs/BANKNOTE.md) adds real model fitting, train-only scaling, exact-feature deduplication, deterministic disjoint train/dev/test splits, dev-only threshold selection, train-defined slices and exported paired predictions. Actual 256-row heldout accuracy: .56640625 weak prior baseline vs .99609375 logistic candidate; **old easy benchmark, not real banknote-security readiness**. Full evidence includes Brier/log-loss/reliability diagnostics and approximate paired intervals. No model is deployed and this does not solve independent Arabic RAG evaluation.
+
+[Release operations](docs/RELEASE-OPERATIONS.md) covers precommitment, test-set reuse, abstention, artifacts, probability limitations and failure handling. `python -m nile_eval.artifact STUDY_DIR` recomputes the diagnostic from stored original aligned inputs; tampering is tested. Optional `.[experiment]` adds sklearn/numpy; the core evaluator stays dependency-free. CI now builds a wheel and fits/audits a genuine small numeric fixture across the three Python versions, without silently downloading public data.

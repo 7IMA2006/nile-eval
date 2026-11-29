@@ -1,0 +1,312 @@
+{
+  "scope": "actual single deterministic heldout split on old UCI benchmark; no fraud/security deployment claim",
+  "dataset": {
+    "raw_rows": 1372,
+    "unique_feature_rows": 1348,
+    "duplicate_rows_removed": 24,
+    "source_sha256": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9"
+  },
+  "splits": {
+    "train": {
+      "rows": 825,
+      "class_counts": {
+        "0": 459,
+        "1": 366
+      }
+    },
+    "dev": {
+      "rows": 267,
+      "class_counts": {
+        "0": 134,
+        "1": 133
+      }
+    },
+    "test": {
+      "rows": 256,
+      "class_counts": {
+        "0": 145,
+        "1": 111
+      }
+    }
+  },
+  "slice_policy": {
+    "feature": "variance",
+    "threshold": 0.518,
+    "learned_from": "train features only"
+  },
+  "models": {
+    "baseline": {
+      "type": "DummyClassifier",
+      "threshold_selection": {
+        "grid": [
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8
+        ],
+        "selected": 0.5,
+        "dev_accuracy": 0.50187265917603,
+        "selection": "max dev accuracy; tie nearest .5 then smaller threshold"
+      },
+      "parameters": "prior classifier"
+    },
+    "candidate": {
+      "type": "Pipeline",
+      "threshold_selection": {
+        "grid": [
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8
+        ],
+        "selected": 0.5,
+        "dev_accuracy": 0.9850187265917603,
+        "selection": "max dev accuracy; tie nearest .5 then smaller threshold"
+      },
+      "parameters": "StandardScaler(train only) + LogisticRegression(C=1,max_iter=1000,random_state=42)"
+    }
+  },
+  "probability_diagnostics": {
+    "baseline": {
+      "brier": 0.24569106404958702,
+      "log_loss": 0.6845061188880784,
+      "ece_equal_width": 0.01004261363636183,
+      "bins": 10,
+      "reliability": [
+        {
+          "bin": 4,
+          "units": 256,
+          "mean_probability": 0.44363636363636183,
+          "positive_rate": 0.43359375
+        }
+      ],
+      "scope": "descriptive heldout probability diagnostics, not calibration guarantee"
+    },
+    "candidate": {
+      "brier": 0.005524320603354215,
+      "log_loss": 0.03404056278696281,
+      "ece_equal_width": 0.027301324750792926,
+      "bins": 10,
+      "reliability": [
+        {
+          "bin": 0,
+          "units": 138,
+          "mean_probability": 0.010597939152606133,
+          "positive_rate": 0.0
+        },
+        {
+          "bin": 1,
+          "units": 2,
+          "mean_probability": 0.17500613755970115,
+          "positive_rate": 0.0
+        },
+        {
+          "bin": 2,
+          "units": 2,
+          "mean_probability": 0.2338891107146446,
+          "positive_rate": 0.0
+        },
+        {
+          "bin": 3,
+          "units": 2,
+          "mean_probability": 0.3738036594896361,
+          "positive_rate": 0.0
+        },
+        {
+          "bin": 6,
+          "units": 2,
+          "mean_probability": 0.6454764503084027,
+          "positive_rate": 0.5
+        },
+        {
+          "bin": 7,
+          "units": 3,
+          "mean_probability": 0.7735101127376577,
+          "positive_rate": 1.0
+        },
+        {
+          "bin": 8,
+          "units": 4,
+          "mean_probability": 0.8510387439078825,
+          "positive_rate": 1.0
+        },
+        {
+          "bin": 9,
+          "units": 103,
+          "mean_probability": 0.9767479793122031,
+          "positive_rate": 1.0
+        }
+      ],
+      "scope": "descriptive heldout probability diagnostics, not calibration guarantee"
+    }
+  },
+  "release": {
+    "schema": 1,
+    "decision": "pass",
+    "checks": [
+      {
+        "slice": "all",
+        "units": 256,
+        "baseline": {
+          "units": 256,
+          "coverage": 1.0,
+          "accuracy_all": 0.56640625,
+          "selective_accuracy": 0.56640625,
+          "confusion": {
+            "00": 145,
+            "01": 0,
+            "10": 111,
+            "11": 0
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 256,
+          "coverage": 1.0,
+          "accuracy_all": 0.99609375,
+          "selective_accuracy": 0.99609375,
+          "confusion": {
+            "00": 144,
+            "01": 1,
+            "10": 0,
+            "11": 111
+          },
+          "abstentions": 0
+        },
+        "accuracy_delta": 0.4296875,
+        "interval": [
+          0.35546875,
+          0.5
+        ],
+        "required_delta": 0.0,
+        "decision": "pass",
+        "reasons": []
+      },
+      {
+        "slice": "low_variance",
+        "units": 124,
+        "baseline": {
+          "units": 124,
+          "coverage": 1.0,
+          "accuracy_all": 0.1935483870967742,
+          "selective_accuracy": 0.1935483870967742,
+          "confusion": {
+            "00": 24,
+            "01": 0,
+            "10": 100,
+            "11": 0
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 124,
+          "coverage": 1.0,
+          "accuracy_all": 0.9919354838709677,
+          "selective_accuracy": 0.9919354838709677,
+          "confusion": {
+            "00": 23,
+            "01": 1,
+            "10": 0,
+            "11": 100
+          },
+          "abstentions": 0
+        },
+        "accuracy_delta": 0.7983870967741935,
+        "interval": [
+          0.7016129032258065,
+          0.8870967741935484
+        ],
+        "required_delta": -0.02,
+        "decision": "pass",
+        "reasons": []
+      },
+      {
+        "slice": "high_variance",
+        "units": 132,
+        "baseline": {
+          "units": 132,
+          "coverage": 1.0,
+          "accuracy_all": 0.9166666666666666,
+          "selective_accuracy": 0.9166666666666666,
+          "confusion": {
+            "00": 121,
+            "01": 0,
+            "10": 11,
+            "11": 0
+          },
+          "abstentions": 0
+        },
+        "candidate": {
+          "units": 132,
+          "coverage": 1.0,
+          "accuracy_all": 1.0,
+          "selective_accuracy": 1.0,
+          "confusion": {
+            "00": 121,
+            "01": 0,
+            "10": 0,
+            "11": 11
+          },
+          "abstentions": 0
+        },
+        "accuracy_delta": 0.08333333333333333,
+        "interval": [
+          0.030303030303030304,
+          0.14393939393939395
+        ],
+        "required_delta": -0.02,
+        "decision": "pass",
+        "reasons": []
+      }
+    ],
+    "policy": {
+      "min_units": 30,
+      "min_coverage": 1.0,
+      "max_regression": 0.02,
+      "min_global_gain": 0.0,
+      "alpha": 0.05,
+      "bootstrap_samples": 3000,
+      "seed": 42,
+      "slices": [
+        "low_variance",
+        "high_variance"
+      ]
+    },
+    "interval_method": "paired percentile bootstrap; Bonferroni-adjusted nominal alpha per predeclared check, approximate not a coverage guarantee",
+    "provenance": {
+      "labels_sha256": "71e920e5a10461c77b520144452ae293781670a0f7b6b33fd04882b422d759ad",
+      "baseline_sha256": "3ff5c931049f15af5c33c637c520bffb5a9e2c776d6a04816ae55cd049deb0b0",
+      "candidate_sha256": "0bfad31a8d61f1facf8137bf06bdb10f786675f96c2148e89283f183200c352c",
+      "splits_sha256": "8096565c73604800fd40fd3fbd3f3f3b4283f06ad07848b31b8eece35cecf59c",
+      "policy_sha256": "9acba55ef431e6fef0d0cd2919db20d884acd786339887b9623b942dca977071"
+    },
+    "limits": [
+      "caller-supplied labels/group lineage may be wrong",
+      "bootstrap independence assumed, not established",
+      "no model deployment or authority to promote"
+    ]
+  },
+  "timing": {
+    "baseline": {
+      "fit_seconds": 0.000436,
+      "test_predict_seconds": 6.6e-05
+    },
+    "candidate": {
+      "fit_seconds": 0.00239,
+      "test_predict_seconds": 0.000204
+    }
+  },
+  "total_seconds": 0.326,
+  "environment": {
+    "python": "3.10.12",
+    "sklearn": "1.7.2",
+    "numpy": "2.2.6"
+  },
+  "attribution": "Lohweg, V. (2012). Banknote Authentication. UCI Machine Learning Repository. DOI10.24432/C55P57. CC BY4.0; numeric deduplication/hash splitting/model predictions adapted here."
+}
