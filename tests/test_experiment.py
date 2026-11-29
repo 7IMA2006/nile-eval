@@ -32,3 +32,17 @@ def test_pinned_download_and_bad_bytes(tmp_path,monkeypatch):
     path.unlink();monkeypatch.setattr(download.urllib.request,'urlopen',lambda *a,**kw:io.BytesIO(b'bad'))
     with pytest.raises(ContractError):download.download(path)
     assert not path.exists() and not list(tmp_path.glob('.banknote-*'))
+
+
+def test_refit_catches_claims_not_checked_by_release_only(tmp_path):
+    from nile_eval.artifact import refit_study
+    pytest.importorskip('sklearn')
+    data=tmp_path/'data.txt'
+    data.write_text(''.join(f'{i/100},{i%17},{i%23},{i%31},{int(i%17>8)}\n' for i in range(500)))
+    out=tmp_path/'study';run(data,out,expected_sha=None)
+    assert refit_study(out,data,expected_sha=None)['source_refit_equal']
+    study=json.loads((out/'study.json').read_text())
+    study['probability_diagnostics']['candidate']['brier']=.99
+    (out/'study.json').write_text(json.dumps(study))
+    assert verify_study(out)['decision'] in {'pass','fail','inconclusive'}
+    with pytest.raises(ContractError,match='probability'):refit_study(out,data,expected_sha=None)

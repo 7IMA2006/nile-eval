@@ -40,10 +40,16 @@ def split(rows):
     return parts
 
 
-def probability_metrics(labels,probabilities,bins=10):
-    if len(labels)!=len(probabilities) or not labels:raise ContractError('aligned nonempty probability rows required')
+def validate_probabilities(labels, probabilities):
+    if not isinstance(labels,list) or not isinstance(probabilities,list):raise ContractError('probability inputs must be lists')
+    if not 1<=len(labels)<=10000 or len(labels)!=len(probabilities):raise ContractError('aligned 1..10000 probability rows required')
     if any(type(y) is not int or y not in (0,1) for y in labels):raise ContractError('binary labels required')
-    if any(type(p) not in (int,float) or not math.isfinite(p) or not 0<=p<=1 for p in probabilities):raise ContractError('probabilities must be finite 0..1')
+    if any(type(p) not in (int,float) or not 0<=p<=1 or not math.isfinite(p) for p in probabilities):raise ContractError('probabilities must be finite 0..1')
+
+
+def probability_metrics(labels,probabilities,bins=10):
+    validate_probabilities(labels,probabilities)
+    if type(bins) is not int or not 1<=bins<=100:raise ContractError('bins must be integer 1..100')
     n=len(labels);brier=sum((p-y)**2 for y,p in zip(labels,probabilities))/n
     clipped=[min(1-1e-15,max(1e-15,p)) for p in probabilities]
     loss=-sum(y*math.log(p)+(1-y)*math.log(1-p) for y,p in zip(labels,clipped))/n
@@ -58,6 +64,7 @@ def probability_metrics(labels,probabilities,bins=10):
 
 
 def choose_threshold(labels,probs):
+    validate_probabilities(labels,probs)
     # Tune only on dev, baseline and candidate use same grid/rule.
     grid=[.2,.3,.4,.5,.6,.7,.8]
     accuracy=lambda threshold:sum(int(p>=threshold)==y for y,p in zip(labels,probs))/len(labels)

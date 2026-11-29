@@ -44,7 +44,7 @@ def validate_policy(policy):
         if type(policy[key]) is not int or not lo<=policy[key]<=hi:raise ContractError('invalid '+key)
     for key in ['min_coverage','max_regression','min_global_gain','alpha']:
         value=policy[key]
-        if type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=1:raise ContractError('invalid '+key)
+        if type(value) not in (int,float) or not 0<=value<=1 or not math.isfinite(value):raise ContractError('invalid '+key)
     if not .01<=policy['alpha']<=.2:raise ContractError('alpha must be .01.. .2')
     slices=policy['slices']
     if not isinstance(slices,list) or len(slices)>10:raise ContractError('declare <=10 slices')

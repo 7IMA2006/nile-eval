@@ -1,0 +1,23 @@
+{
+  "decision": "pass",
+  "checks": 3,
+  "provenance": {
+    "labels_sha256": "71e920e5a10461c77b520144452ae293781670a0f7b6b33fd04882b422d759ad",
+    "baseline_sha256": "3ff5c931049f15af5c33c637c520bffb5a9e2c776d6a04816ae55cd049deb0b0",
+    "candidate_sha256": "0bfad31a8d61f1facf8137bf06bdb10f786675f96c2148e89283f183200c352c",
+    "splits_sha256": "8096565c73604800fd40fd3fbd3f3f3b4283f06ad07848b31b8eece35cecf59c",
+    "policy_sha256": "9acba55ef431e6fef0d0cd2919db20d884acd786339887b9623b942dca977071"
+  },
+  "scope": "release inputs only; no refit, probability-diagnostic verification, signature or lineage proof",
+  "source_refit_equal": true,
+  "float_tolerance": {
+    "relative": 1e-12,
+    "absolute": 1e-12
+  },
+  "excluded_fields": [
+    "timing",
+    "total_seconds",
+    "environment"
+  ],
+  "refit_scope": "same experiment code and current libraries; not independent validation or authenticated source truth"
+}
